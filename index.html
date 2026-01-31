@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tirupati LULC Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Top Bar -->
+        <div id="top-bar">
+            <h1>Tirupati District LULC Change Analysis</h1>
+            <div id="controls">
+                <div class="control-group">
+                    <label for="date1">Before Date:</label>
+                    <input type="date" id="date1" value="2020-01-01">
+                </div>
+                <div class="control-group">
+                    <label for="date2">After Date:</label>
+                    <input type="date" id="date2" value="2024-01-01">
+                </div>
+                <div class="control-group">
+                    <label for="search">Search:</label>
+                    <input type="text" id="search" placeholder="Landmark or coordinates">
+                    <button id="search-btn" onclick="performSearch()">Search</button>
+                </div>
+                <button id="select-area-btn">Select Area</button>
+                <button id="upload zip">upload zip file</button>
+                <button id="download-csv">Download CSV</button>
+                <button id="download-geotiff">Download GeoTIFF</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="main-content">
+            <!-- Area Selection Map -->
+            <div id="selection-container">
+                <h3>Area Selection Map</h3>
+                <div id="map-selection" class="map"></div>
+            </div>
+
+            <!-- Before/After Maps -->
+            <div id="comparison-container">
+                <div class="time-map">
+                    <h4>Before Period</h4>
+                    <div id="map-before" class="map"></div>
+                </div>
+                <div class="time-map">
+                    <h4>After Period</h4>
+                    <div id="map-after" class="map"></div>
+                </div>
+            </div>
+        </div>
+            <!-- Sidebar -->
+            <div id="sidebar">
+                <div id="analytics">
+                    <h2>Analytics</h2>
+
+                    <!-- Area Summary Cards -->
+                    <div id="area-cards">
+                        <h3>Area Summary (km²)</h3>
+                        <div id="cards-container"></div>
+                    </div>
+
+                    <!-- Transition Matrix -->
+                    <div id="transition-matrix">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h3>Transition Matrix</h3>
+                            <button id="refresh-matrix-btn" style="padding: 0.5rem 1rem; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 0.875rem;">🔄 Refresh</button>
+                        </div>
+                       <table id="transition-table">
+                        <tr>
+                            <th>From / To</th>
+                            <th>Water</th>
+                            <th>Barren</th>
+                            <th>Agriculture</th>
+                            <th>Forest</th>
+                            <th>Built-up</th>
+                        </tr>
+                       </table>
+                        <div class="matrix-legend">
+                            <div class="legend-item">
+                                <div class="legend-color zero"></div>
+                                <span>No Change</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color low"></div>
+                                <span>Low Transition (1-3 km²)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color medium"></div>
+                                <span>Medium Transition (4-6 km²)</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color high"></div>
+                                <span>High Transition (7+ km²)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Change Trend -->
+                    <div id="trend-chart">
+                        <h3>Class Area Trend</h3>
+                        <canvas id="trend-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        <!-- Layer Toggles -->
+        <div id="layer-toggles">
+            <button id="true-color-btn" class="active">True Color</button>
+            <button id="classified-btn">Classified</button>
+            <button id="heatmap-btn">Change Heatmap</button>
+        </div>
+
+        <!-- Pixel Probe Modal -->
+        <div id="pixel-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Pixel History</h3>
+                <div id="pixel-info"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
